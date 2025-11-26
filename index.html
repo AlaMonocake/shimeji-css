@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shimeji test</title>
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+      }
+      .shimejiContainer {
+        width: 128px;
+        display: flex;
+        min-height: 100vh;
+        margin-top: auto;
+        /* background-color: blue; */
+        position: fixed;
+      }
+      .shimeji {
+        margin-top: auto;
+        align-items: flex-end;
+        height: 128px;
+        width: 128px;
+        bottom: 100%;
+        /* background-color: #000000; */
+      }
+      .left {
+        animation: walkLeft 5s linear normal infinite;
+        animation-play-state: running;
+        background-image: url("/standLeft.png");
+      }
+      .right {
+        animation: walkRight 5s linear reverse infinite;
+        animation-play-state: running;
+        background-image: url("/standLeft.png");
+      }
+      .paused {
+        animation-play-state: paused;
+      }
+
+      @keyframes walkLeft {
+        0% {
+          background-image: url("/walkLeft.png");
+          translate: 90vw 0;
+        }
+        25% {
+          background-image: url("/walkLeft2.png");
+        }
+        50% {
+          background-image: url("/walkLeft.png");
+        }
+        100% {
+          background-image: url("/walkLeft2.png");
+          translate: 0 0;
+        }
+      }
+      @keyframes walkRight {
+        0% {
+          background-image: url("/walkLeft.png");
+          translate: 90vw 0;
+          transform: scaleX(-1);
+        }
+        25% {
+          background-image: url("/walkLeft2.png");
+          transform: scaleX(-1);
+        }
+        50% {
+          background-image: url("/walkLeft.png");
+          transform: scaleX(-1);
+        }
+        100% {
+          background-image: url("/walkLeft2.png");
+          transform: scaleX(-1);
+          translate: 0 0;
+          background-color: brown;
+        }
+      }
+    </style>
+  </head>
+  <body style="background-color: rgb(126, 160, 175)">
+    <div class="shimejiContainer">
+      <img src="" alt="" class="shimeji left" />
+    </div>
+
+    <script>
+              let Shidiv = document.querySelector(".shimeji");
+
+              const state = function {
+              return Math.floor(Math.random() * 3);
+              };
+
+
+              setInterval(state, 2000);
+
+              switch(state) {
+                  case 1:
+              Shidiv.classList.add("paused");
+                      break;
+                  case 2:
+              Shidiv.classList.add("right");
+              Shidiv.classList.remove("left");
+                      break;
+                  case 3:
+               Shidiv.classList.add("left");
+               Shidiv.classList.remove("right");
+                      break;
+                  default:
+              Shidiv.classList.remove("paused");
+      }
+    </script>
+  </body>
+</html>
