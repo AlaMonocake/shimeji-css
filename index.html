@@ -28,12 +28,12 @@
       .left {
         animation: walkLeft 5s linear normal infinite;
         animation-play-state: running;
-        background-image: url("/standLeft.png");
+        background-image: url("standLeft.png");
       }
       .right {
         animation: walkRight 5s linear reverse infinite;
         animation-play-state: running;
-        background-image: url("/standLeft.png");
+        background-image: url("standLeft.png");
       }
       .paused {
         animation-play-state: paused;
@@ -41,36 +41,36 @@
 
       @keyframes walkLeft {
         0% {
-          background-image: url("/walkLeft.png");
+          background-image: url("walkLeft.png");
           translate: 90vw 0;
         }
         25% {
-          background-image: url("/walkLeft2.png");
+          background-image: url("walkLeft2.png");
         }
         50% {
-          background-image: url("/walkLeft.png");
+          background-image: url("walkLeft.png");
         }
         100% {
-          background-image: url("/walkLeft2.png");
+          background-image: url("walkLeft2.png");
           translate: 0 0;
         }
       }
       @keyframes walkRight {
         0% {
-          background-image: url("/walkLeft.png");
+          background-image: url("walkLeft.png");
           translate: 90vw 0;
           transform: scaleX(-1);
         }
         25% {
-          background-image: url("/walkLeft2.png");
+          background-image: url("walkLeft2.png");
           transform: scaleX(-1);
         }
         50% {
-          background-image: url("/walkLeft.png");
+          background-image: url("walkLeft.png");
           transform: scaleX(-1);
         }
         100% {
-          background-image: url("/walkLeft2.png");
+          background-image: url("walkLeft2.png");
           transform: scaleX(-1);
           translate: 0 0;
           background-color: brown;
@@ -111,3 +111,4 @@
     </script>
   </body>
 </html>
+
